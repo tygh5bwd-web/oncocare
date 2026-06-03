@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>暖伴 OncoCare — 註冊帳號</title>
+
+<link rel="stylesheet" href="oncocare-responsive.css?v=20260602">
+
+<style>
+  .register-box h1 {
+    color: #FF9F0A;
+    margin-bottom: 24px;
+    font-size: 22px;
+  }
+
+  .register-box button {
+    padding: 14px;
+    border-radius: 12px;
+    background: linear-gradient(90deg, #FFD54F, #FF9F0A);
+    color: #fff;
+    border: none;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+</style>
+
+</head>
+
+<body class="oc-app oc-auth-page">
+
+  <div class="oc-shell oc-shell--auth">
+    <div class="register-box oc-auth-box">
+
+    <h1>建立帳號</h1>
+    
+    <input type="text" id="patientName" placeholder="病人姓名">
+    
+    <input type="date" id="birthday">
+    
+    <input type="text" id="emailInput" placeholder="輸入帳號">
+    
+    <input type="password" id="passwordInput" placeholder="輸入密碼">
+    
+    <input type="password" id="confirmPassword" placeholder="再次確認密碼">
+    
+    <button onclick="register()">
+      註冊
+    </button>
+    
+    </div>
+  </div>
+
+<script type="module">
+
+ import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    
+ import {
+  getAuth,
+  createUserWithEmailAndPassword
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+import {
+  getFirestore,
+  doc,
+  setDoc
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    
+    
+    const firebaseConfig = {
+  apiKey: "AIzaSyARJk10XNesvJoRP00ewTTH3riCJzJV59c",
+  authDomain: "oncocare-fdc62.firebaseapp.com",
+  projectId: "oncocare-fdc62",
+  storageBucket: "oncocare-fdc62.firebasestorage.app",
+  messagingSenderId: "679215823779",
+  appId: "1:679215823779:web:92184d64a4b45f1ca73816",
+  measurementId: "G-B0QW9C2C1Q"
+};
+
+const app = initializeApp(firebaseConfig);
+
+const auth = getAuth(app);
+const db = getFirestore(app);
+window.register = function(){
+
+const patientName =
+  document.getElementById("patientName").value;
+
+const birthday =
+  document.getElementById("birthday").value;
+
+const email =
+  document.getElementById("emailInput").value;
+
+const password =
+  document.getElementById("passwordInput").value;
+
+createUserWithEmailAndPassword(auth, email, password)
+
+.then(async (userCredential) => {
+
+  await setDoc(doc(db, "users", userCredential.user.uid), {
+
+    patientName: patientName,
+
+    birthday: birthday,
+
+    email: email
+
+  });
+
+  alert("註冊成功！");
+
+  window.location.href = "login.html";
+
+})
+
+.catch((error) => {
+
+  alert(error.message);
+
+});
+
+}
+
+</script> 
+</body> 
+</html>

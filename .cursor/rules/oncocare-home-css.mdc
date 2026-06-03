@@ -1,0 +1,21 @@
+---
+description: 暖伴首頁 CSS 只改正式來源檔，避免被 Vite 打包檔覆蓋
+globs:
+  - home.html
+  - home-page.css
+  - oncocare-responsive.css
+  - HomePreview.jsx
+---
+
+# 首頁 CSS 修改規則
+
+1. **不要修改** `assets/home.css`、`dist/**`、`dist/home.src.html` 或任何 build 產物。
+2. **只修改正式來源**：`home.html`、`home-page.css`、`HomePreview.jsx`、`oncocare-responsive.css`。
+3. **`home.html` 樣式載入**（順序）：
+   - `oncocare-responsive.css`（全站 shell）
+   - `home-page.css`（首頁 Hero、區塊間距）
+   - **不要**載入 `assets/home.css` 或 `assets/home-*.css`
+4. 每次改 CSS 前，先讀 `home.html` 的 `<link rel="stylesheet">` 確認實際載入檔案。
+5. 若必須 build：先刪除 `dist/`，再執行 `npm run build`。
+6. 不要新增 `home-xxxx.css`、`fix-xxx.js` 等修補檔。
+7. 完成後回報：改了哪些來源檔、首頁實際載入哪些 CSS。

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>暖伴 OncoCare — 醫護後台</title>
+
+<link rel="stylesheet" href="oncocare-responsive.css?v=20260602">
+
+<style>
+  .oc-page-title {
+    color: #E65100;
+  }
+
+  .high-fever {
+    border-left: 8px solid #C62828;
+  }
+
+  .high-distress {
+    border-left: 8px solid #FF9F0A;
+  }
+
+  .email {
+    color: #8A6E5A;
+    font-size: 14px;
+  }
+
+  .stats-card {
+    background: linear-gradient(135deg, #FFF6DA 0%, #FFF2C8 100%);
+  }
+</style>
+
+</head>
+
+<body class="oc-app">
+
+<div class="oc-shell oc-shell--no-nav">
+
+<h1 class="oc-page-title">醫護後台</h1>
+
+<div class="oc-card stats-card">
+
+    <h2>今日高風險統計</h2>
+  
+    <p id="feverCount">🔴 發燒病人：0 人</p>
+  
+    <p id="distressCount">🟠 高心理壓力：0 人</p>
+  
+  </div>
+
+<div id="patientList" class="oc-patient-grid"></div>
+
+</div>
+
+<script type="module">
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {
+  getFirestore,
+  collection,
+  getDocs,
+  doc,
+  getDoc
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyARJk10XNesvJoRP00ewTTH3riCJzJV59c",
+  authDomain: "oncocare-fdc62.firebaseapp.com",
+  projectId: "oncocare-fdc62",
+  storageBucket: "oncocare-fdc62.firebasestorage.app",
+  messagingSenderId: "679215823779",
+  appId: "1:679215823779:web:92184d64a4b45f1ca73816",
+  measurementId: "G-B0QW9C2C1Q"
+};
+
+const app = initializeApp(firebaseConfig);
+
+const db = getFirestore(app);
+
+const patientList = document.getElementById("patientList");
+
+async function loadPatients(){
+
+let feverTotal = 0;
+let distressTotal = 0;
+
+const querySnapshot = await getDocs(collection(db, "symptoms"));
+
+for (const record of querySnapshot.docs) {
+
+  const data = record.data();
+
+const createdAt = data.createdAt.toDate();
+
+const today = new Date();
+today.setHours(0, 0, 0, 0);
+
+if(createdAt < today){
+  continue;
+}
+
+const userDoc = await getDoc(doc(db, "users", data.userId));
+
+const userData = userDoc.data();
+
+let cardClass = "oc-card";
+
+const temp = parseFloat(data.temperature);
+const distress = parseFloat(data.distress);
+
+if(temp >= 38){
+  cardClass += " high-fever";
+  feverTotal++;
+}
+
+if(distress >= 7){
+  cardClass += " high-distress";
+  distressTotal++;
+}
+
+  patientList.innerHTML += `
+
+    <div class="${cardClass}">
+
+      <h2>${userData?.patientName || "未填姓名"}</h2>
+<p>🎂 生日：${userData?.birthday || "未填生日"}</p>
+<p>📧 帳號：${data.userEmail}</p>
+
+      <p>🌡 體溫：${data.temperature}°C</p>
+
+      <p>😊 心情：${data.mood}</p>
+
+      <p>🧠 心理壓力：${data.distress} 分</p>
+
+      <p>🩺 疼痛：${data.pain}</p>
+
+      <p>📍 疼痛部位：${data.painLocation}</p>
+
+      <p>📝 備註：${data.note}</p>
+
+    </div>
+
+  `;
+
+}
+
+document.getElementById("feverCount").innerHTML =
+  "🔴 發燒病人：" + feverTotal + " 人";
+
+document.getElementById("distressCount").innerHTML =
+  "🟠 高心理壓力：" + distressTotal + " 人";
+
+}
+
+loadPatients();
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,22 @@
+{
+  "name": "oncocare-ui-preview",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "serve": "npx --yes serve . -l 8080",
+    "clean:build": "node scripts/clean-vite-build-artifacts.mjs",
+    "build:deploy": "vite build && node scripts/sync-home-build.mjs"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "playwright": "^1.49.0",
+    "vite": "^5.4.11"
+  }
+}

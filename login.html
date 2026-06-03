@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>暖伴 OncoCare — 登入</title>
+
+  <link rel="stylesheet" href="oncocare-responsive.css?v=20260616">
+
+  <style>
+    .login-box h1 {
+      color: #FF9F0A;
+      margin-bottom: 24px;
+      font-size: 22px;
+    }
+
+    .login-box button {
+      padding: 14px;
+      margin-top: 4px;
+      border-radius: 12px;
+      background: linear-gradient(90deg, #FFD54F, #FF9F0A);
+      color: #fff;
+      border: none;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .register-text {
+      margin-top: 20px;
+      color: #8A6E5A;
+      font-size: 14px;
+      font-weight: 400;
+      opacity: .72;
+    }
+
+    .register-btn {
+      background: #fff !important;
+      color: #FF9F0A !important;
+      border: 2px solid #FF9F0A !important;
+    }
+  </style>
+</head>
+
+<body class="oc-app oc-auth-page">
+
+  <div class="oc-app-shell oc-app-shell--page">
+  <div class="login-box oc-auth-box">
+      <h1>病人登入</h1>
+
+      <input type="text" placeholder="帳號">
+      <input type="password" placeholder="密碼">
+
+      <button onclick="login()">登入</button>
+
+      <p class="register-text">還沒有帳號？</p>
+
+      <button class="register-btn" onclick="goRegister()">立即註冊</button>
+    </div>
+  </div>
+
+<script type="module">
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {
+  getAuth,
+  signInWithEmailAndPassword
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyARJk10XNesvJoRP00ewTTH3riCJzJV59c",
+  authDomain: "oncocare-fdc62.firebaseapp.com",
+  projectId: "oncocare-fdc62",
+  storageBucket: "oncocare-fdc62.firebasestorage.app",
+  messagingSenderId: "679215823779",
+  appId: "1:679215823779:web:92184d64a4b45f1ca73816",
+  measurementId: "G-B0QW9C2C1Q"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+window.login = function(){
+
+  const email = document.querySelectorAll("input")[0].value;
+  const password = document.querySelectorAll("input")[1].value;
+
+  signInWithEmailAndPassword(auth, email, password)
+
+  .then(() => {
+    alert("登入成功！");
+    window.location.href = "home.html";
+  })
+
+  .catch((error) => {
+    alert("登入失敗：" + error.message);
+  });
+
+}
+
+window.goRegister = function(){
+  window.location.href = "register.html";
+}
+
+</script>
+
+</body>
+</html>

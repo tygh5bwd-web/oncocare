@@ -1,0 +1,1740 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>症狀紀錄 — 暖伴 OncoCare</title>
+
+  <link rel="stylesheet" href="oncocare-responsive.css?v=20260531">
+
+  <style>
+    :root {
+      --oc-sym-bg: var(--oc-bg);
+      --oc-sym-card: #FFFFFF;
+      --oc-sym-cream: #FFF4D1;
+      --oc-sym-peach: #FFF4D1;
+      --oc-sym-soft: #FFF9F1;
+      --oc-sym-primary: #FF9F0A;
+      --oc-sym-yellow: #F6B940;
+      --oc-sym-selected: #FFFBE6;
+      --oc-sym-border: rgba(240, 213, 142, 0.2);
+      --oc-sym-text: #4A2D1F;
+      --oc-sym-muted: #8B6B57;
+      --oc-sym-sage-bg: #EAF6EE;
+      --oc-sym-sage-text: #4F8F6A;
+      --oc-sym-pink-bg: #FBEAF0;
+      --oc-sym-pink-text: #B85C72;
+      --oc-sym-grad-panel: linear-gradient(180deg, #FFFDF5 0%, #FFF4D1 100%);
+      --oc-sym-grad-hero: var(--oc-hero-banner-gradient);
+      --oc-sym-grad-status: linear-gradient(180deg, #FFFEFB 0%, #FFF9EB 100%);
+      --oc-sym-grad-symptom: linear-gradient(180deg, #FFFEFB 0%, #FFF9EB 100%);
+      --oc-sym-grad-mood: linear-gradient(180deg, #FFFFFF 0%, #FFFBF5 100%);
+      --oc-sym-grad-pain-temp: var(--oc-sym-grad-panel);
+      --oc-sym-grad-note: var(--oc-sym-grad-panel);
+      --oc-sym-selected-gradient: linear-gradient(180deg, #FFFBE6 0%, #FFF8E8 100%);
+      --oc-sym-selected-border: 1px solid rgba(240, 213, 142, 0.38);
+      --oc-sym-selected-check: #F0C96A;
+      --oc-sym-pain-result-bg: #FFF8D6;
+      --oc-sym-btn-gold: linear-gradient(180deg, #FFCC66 0%, #FFB347 100%);
+      --oc-sym-note-bg: #FFFFFF;
+      --oc-sym-card-border: 1px solid rgba(240, 213, 142, 0.16);
+      --oc-sym-card-shadow: 0 8px 24px rgba(255, 196, 100, 0.14);
+      --oc-sym-shadow-sm: 0 4px 12px rgba(255, 196, 100, 0.1);
+    }
+
+    html,
+    body.oc-app {
+      background: var(--oc-sym-bg);
+      color: var(--oc-sym-text);
+      overflow-x: hidden;
+    }
+
+    /* 1. 頂部列 */
+    .top-bar {
+      display: grid;
+      grid-template-columns: 40px 1fr auto;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .back-btn {
+      border: none;
+      background: transparent;
+      font-size: 28px;
+      line-height: 1;
+      color: var(--oc-sym-text);
+      cursor: pointer;
+      padding: 0;
+      width: 40px;
+      height: 40px;
+    }
+
+    .top-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .history-btn {
+      border: 1px solid var(--oc-sym-border);
+      background: var(--oc-sym-card);
+      color: var(--oc-sym-text);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 8px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: var(--oc-sym-shadow-sm);
+      max-width: 100%;
+    }
+
+    @media (max-width: 389px) {
+      .history-btn {
+        font-size: 10px;
+        padding: 6px 8px;
+      }
+
+      .top-title {
+        font-size: 16px;
+      }
+    }
+
+    /* 2. Hero — 與首頁 Hero Banner 共用色卡 */
+    .hero-card {
+      background-color: #FFF1C9;
+      background-image: var(--oc-hero-banner-gradient);
+      border: none;
+      border-radius: 28px;
+      padding: 16px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: var(--oc-hero-banner-shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-text h2 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--oc-sym-text);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: nowrap;
+      white-space: nowrap;
+      line-height: 1.3;
+    }
+
+    .hero-text h2 .hero-title-emoji {
+      flex-shrink: 0;
+      line-height: 1;
+    }
+
+    .hero-text h2 .hero-title-text {
+      white-space: nowrap;
+    }
+
+    .hero-text p {
+      margin: 8px 0 0;
+      font-size: 12px;
+      color: var(--oc-sym-muted);
+      line-height: 1.5;
+    }
+
+    .date-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 10px;
+      padding: 9px 14px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(240, 213, 142, 0.22);
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--oc-sym-text);
+      box-shadow: 0 4px 12px rgba(120, 80, 40, 0.05);
+      white-space: nowrap;
+      width: fit-content;
+      max-width: 100%;
+      flex-shrink: 0;
+      box-sizing: border-box;
+      line-height: 1;
+      text-align: center;
+    }
+
+    .date-pill-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .date-pill-text {
+      display: inline-flex;
+      align-items: center;
+      line-height: 1.2;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hero-text {
+      position: relative;
+      z-index: 1;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .hero-mascot {
+      flex-shrink: 0;
+      width: clamp(176px, 42vw, 210px);
+      height: clamp(176px, 42vw, 210px);
+      margin-right: -8px;
+      margin-bottom: -10px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      pointer-events: none;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-mascot img {
+      width: 108%;
+      height: 108%;
+      max-width: none;
+      object-fit: contain;
+      object-position: center bottom;
+      display: block;
+      opacity: 1;
+    }
+
+    /* 大區塊 — 分層漸層 + 柔光邊框 */
+    .section-card,
+    .submit-card {
+      border: var(--oc-sym-card-border);
+      border-radius: 28px;
+      padding: 18px 16px;
+      margin-bottom: 12px;
+      box-shadow: var(--oc-sym-card-shadow);
+      min-width: 0;
+      max-width: 100%;
+      box-sizing: border-box;
+      overflow-wrap: break-word;
+    }
+
+    .submit-card {
+      padding: 14px;
+      background: var(--oc-sym-grad-mood);
+    }
+
+    .section-kicker {
+      display: block;
+      font-size: 17px;
+      line-height: 1;
+      margin-bottom: 6px;
+      opacity: 0.88;
+    }
+
+    .symptom-card {
+      background: var(--oc-sym-grad-symptom);
+    }
+
+    .pain-card,
+    .temperature-card,
+    .note-section-card {
+      min-width: 0;
+      width: 100%;
+      padding: 18px 16px;
+      border-radius: 28px;
+      box-sizing: border-box;
+      background: var(--oc-sym-grad-panel);
+    }
+
+    .status-card {
+      min-width: 0;
+      width: auto;
+      padding: 18px 16px;
+      border-radius: 28px;
+      box-sizing: border-box;
+      background: var(--oc-sym-grad-status);
+    }
+
+    .symptom-card,
+    .status-card,
+    .mood-section-card,
+    .note-section-card {
+      min-width: 0;
+      max-width: 100%;
+      box-sizing: border-box;
+    }
+
+    .mood-section-card {
+      background: var(--oc-sym-grad-mood);
+      overflow: hidden;
+    }
+
+    .mood-section-card h3 {
+      margin-bottom: 12px;
+    }
+
+    .section-card h3 {
+      margin: 0 0 12px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--oc-sym-text);
+      line-height: 1.4;
+    }
+
+    .section-card h3 .sub {
+      display: block;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--oc-sym-muted);
+      margin-top: 2px;
+    }
+
+    .hint-text {
+      color: var(--oc-sym-muted);
+      font-size: 12px;
+      margin: 10px 0 0;
+      line-height: 1.4;
+    }
+
+    /* 3. 症狀卡片 — 桌面 4 欄 × 2 排，手機 2 欄 */
+    .symptom-section {
+      padding: 12px 10px 10px;
+      border-radius: 24px;
+    }
+
+    .symptom-section h3 {
+      margin-bottom: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    .symptom-section .hint-text {
+      margin-top: 6px;
+      font-size: 11px;
+      color: var(--oc-sym-muted);
+    }
+
+    /* 症狀 — 兩排四欄，八卡統一尺寸 */
+    .symptom-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 0;
+      width: 100%;
+    }
+
+    .symptom-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      min-width: 0;
+      width: 100%;
+    }
+
+    .symptom-option {
+      position: relative;
+      margin: 0;
+      height: 64px;
+      min-height: 64px;
+      padding: 8px 4px 6px;
+      border: 1px solid var(--oc-sym-border);
+      border-radius: 18px;
+      background: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      box-sizing: border-box;
+      overflow: hidden;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .symptom-option input {
+      display: none;
+    }
+
+    .symptom-option .icon {
+      font-size: 26px;
+      line-height: 1;
+      width: auto;
+      height: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto;
+      flex-shrink: 0;
+    }
+
+    .symptom-option p {
+      margin: 0;
+      padding: 0 2px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--oc-sym-text);
+      line-height: 1.2;
+      text-align: center;
+      width: 100%;
+      overflow-wrap: break-word;
+      word-break: break-word;
+    }
+
+    .symptom-option:has(input:checked) {
+      border: var(--oc-sym-selected-border);
+      background: var(--oc-sym-selected-gradient);
+    }
+
+    .symptom-option:has(input:checked)::after {
+      content: "✓";
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--oc-sym-selected-check);
+      color: #fff;
+      font-size: 9px;
+      font-weight: 700;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 4px rgba(246, 185, 64, 0.35);
+    }
+
+    @media (max-width: 389px) {
+      .symptom-grid {
+        gap: 8px;
+      }
+    }
+
+    .pain-temp-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      width: 100%;
+      margin-bottom: 12px;
+      min-width: 0;
+    }
+
+    @media (max-width: 360px) {
+      .pain-temp-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .pain-temp-row .section-card {
+      margin-top: 0;
+      margin-bottom: 0;
+      min-width: 0;
+      max-width: 100%;
+      overflow: visible;
+    }
+
+    .pain-card {
+      overflow-x: hidden;
+      overflow-y: visible;
+    }
+
+    .pain-card h3 {
+      text-align: left;
+    }
+
+    .pain-card-body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+    }
+
+    /* 2. 疼痛程度 — 雙欄卡片內自適應網格 */
+    .pain-scale {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 4px;
+      justify-content: center;
+      width: 100%;
+      max-width: 100%;
+      margin: 0 auto;
+      padding: 4px 0 2px;
+      box-sizing: border-box;
+    }
+
+    .pain-scale .pain-btn:nth-child(7) {
+      grid-column-start: 2;
+    }
+
+    .pain-btn {
+      width: 100%;
+      max-width: 28px;
+      height: auto;
+      aspect-ratio: 1;
+      max-height: 28px;
+      justify-self: center;
+      font-size: clamp(10px, 2.6vw, 13px);
+      font-weight: 700;
+      border-radius: 50%;
+      border: 1px solid var(--oc-sym-border);
+      background: #FFFFFF;
+      color: var(--oc-sym-text);
+      cursor: pointer;
+      padding: 0;
+      margin: 0;
+      touch-action: manipulation;
+      box-shadow: var(--oc-sym-shadow-sm);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
+      box-sizing: border-box;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+    }
+
+    .pain-temp-row .pain-result {
+      width: 100%;
+      padding: 10px 8px;
+      font-size: 12px;
+    }
+
+    .pain-temp-row .pain-card h3 {
+      font-size: 14px;
+    }
+
+    .pain-temp-row .pain-card h3 .sub {
+      font-size: 10px;
+    }
+
+    .pain-btn:active {
+      transform: scale(0.96);
+    }
+
+    .pain-btn.active {
+      border: 1px solid rgba(240, 213, 142, 0.32);
+      background: var(--oc-sym-btn-gold);
+      color: #fff;
+      box-shadow: 0 3px 10px rgba(255, 179, 71, 0.35);
+    }
+
+    .pain-result {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 18px;
+      background: var(--oc-sym-pain-result-bg);
+      border: 1px solid rgba(240, 213, 142, 0.18);
+      box-shadow: 0 4px 14px rgba(120, 80, 40, 0.05);
+      text-align: center;
+      width: fit-content;
+      max-width: 100%;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.45;
+    }
+
+    .pain-result-line {
+      color: var(--oc-sym-text);
+    }
+
+    .pain-result-score {
+      color: var(--oc-sym-primary);
+    }
+
+    /* 3. 今日體溫 */
+    .temp-display-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 0 2px;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      box-sizing: border-box;
+    }
+
+    .temp-display {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .temp-emoji {
+      font-size: 24px;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .temperature-value {
+      font-size: 34px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+      color: var(--oc-sym-text);
+      letter-spacing: -0.02em;
+    }
+
+    .temp-unit {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--oc-sym-muted);
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .temp-controls {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 8px;
+      width: 100%;
+      min-width: 0;
+    }
+
+    .temp-controls button {
+      height: 44px;
+      min-height: 44px;
+    }
+
+    .temp-btn {
+      width: 100%;
+      padding: 0;
+      margin: 0;
+      border: 1px solid var(--oc-sym-border);
+      border-radius: 999px;
+      background: var(--oc-sym-card);
+      color: var(--oc-sym-text);
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--oc-sym-shadow-sm);
+      transition: background 0.15s ease, transform 0.1s ease;
+      -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
+    }
+
+    .temp-btn:active {
+      transform: scale(0.97);
+    }
+
+    .temp-btn--up {
+      background: var(--oc-sym-btn-gold);
+      border-color: rgba(240, 213, 142, 0.28);
+      color: #fff;
+    }
+
+    .temp-btn:focus-visible {
+      outline: 2px solid var(--oc-sym-primary);
+      outline-offset: 2px;
+    }
+
+    .temp-status {
+      margin-top: 10px;
+      padding: 8px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.45;
+      text-align: center;
+    }
+
+    .temp-alert.normal {
+      background: var(--oc-sym-sage-bg);
+      color: var(--oc-sym-sage-text);
+    }
+
+    .temp-alert.caution {
+      background: var(--oc-sym-selected);
+      color: var(--oc-sym-primary);
+    }
+
+    .temp-alert.fever {
+      background: var(--oc-sym-pink-bg);
+      color: var(--oc-sym-pink-text);
+    }
+
+    /* 4. 今天狀態如何？ */
+    .status-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 14px 0;
+      border-bottom: 1px solid rgba(240, 213, 142, 0.12);
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .status-row:first-of-type {
+      padding-top: 2px;
+    }
+
+    .status-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .status-row-label {
+      flex: 0 0 48px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--oc-sym-text);
+      padding-top: 6px;
+      text-align: center;
+      line-height: 1.2;
+    }
+
+    .status-row-icon {
+      font-size: 22px;
+      line-height: 1;
+    }
+
+    .status-options {
+      flex: 1;
+      min-width: 0;
+      display: grid;
+      gap: 8px;
+    }
+
+    .status-options--3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .status-options--4 {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .status-option {
+      position: relative;
+      border: 1px solid var(--oc-sym-border);
+      border-radius: 14px;
+      background: var(--oc-sym-card);
+      padding: 8px 4px 6px;
+      text-align: center;
+      cursor: pointer;
+      min-width: 0;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      overflow: hidden;
+    }
+
+    .status-option input {
+      display: none;
+    }
+
+    .status-option .status-emoji {
+      font-size: 24px;
+      line-height: 1;
+    }
+
+    .status-option p {
+      margin: 0;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--oc-sym-text);
+      line-height: 1.25;
+      width: 100%;
+      overflow-wrap: break-word;
+    }
+
+    .status-option:has(input:checked) {
+      border: var(--oc-sym-selected-border);
+      background: var(--oc-sym-selected-gradient);
+    }
+
+    .status-option:has(input:checked)::after {
+      content: "✓";
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--oc-sym-selected-check);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 5px rgba(255, 196, 0, 0.3);
+    }
+
+    /* 今日活動能力 — 精簡卡片（僅 % + 兩字標籤） */
+    .status-options-wrap {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .activity-option .activity-pct {
+      display: block;
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 1.1;
+      transition: color 0.18s ease;
+    }
+
+    /* 與原電池 icon 同色階：高→金黃、中→暖橘、低→鼠尾草綠 */
+    .activity-option--80 .activity-pct {
+      color: #F6B940;
+    }
+
+    .activity-option--60 .activity-pct {
+      color: #FFB86B;
+    }
+
+    .activity-option--40 .activity-pct {
+      color: #FF9F43;
+    }
+
+    .activity-option--20 .activity-pct {
+      color: #8FBFA6;
+    }
+
+    .activity-option--80:has(input:checked) .activity-pct {
+      color: #E5A620;
+    }
+
+    .activity-option--60:has(input:checked) .activity-pct {
+      color: #F0A040;
+    }
+
+    .activity-option--40:has(input:checked) .activity-pct {
+      color: #E88A28;
+    }
+
+    .activity-option--20:has(input:checked) .activity-pct {
+      color: #6FA88C;
+    }
+
+    .activity-option .activity-tag {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--oc-sym-muted);
+      line-height: 1.2;
+    }
+
+    .activity-ability-desc {
+      margin: 0;
+      padding: 8px 10px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(240, 213, 142, 0.18);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--oc-sym-muted);
+      line-height: 1.45;
+      min-height: 1.45em;
+    }
+
+    .status-row-label .label-multiline {
+      display: block;
+      line-height: 1.15;
+    }
+
+    @media (max-width: 389px) {
+      .status-row-label {
+        flex: 0 0 42px;
+        font-size: 10px;
+      }
+
+      .status-row-icon {
+        font-size: 20px;
+      }
+
+      .status-option .status-emoji {
+        font-size: 22px;
+      }
+
+      .status-option p {
+        font-size: 10px;
+      }
+
+      .activity-option .activity-pct {
+        font-size: 13px;
+      }
+
+      .activity-option .activity-tag {
+        font-size: 10px;
+      }
+    }
+
+    /* 5. 今日心情 — 小型 pill 橫向滑動 */
+    .mood-scroll {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      padding: 2px 2px 6px;
+      box-sizing: border-box;
+      overscroll-behavior-x: contain;
+      cursor: grab;
+      touch-action: pan-x;
+      user-select: none;
+    }
+
+    .mood-scroll.is-dragging {
+      cursor: grabbing;
+      scroll-snap-type: none;
+    }
+
+    .mood-scroll.is-dragging .mood-pill {
+      pointer-events: none;
+    }
+
+    .mood-scroll::-webkit-scrollbar {
+      display: none;
+      width: 0;
+      height: 0;
+    }
+
+    .mood-pill {
+      position: relative;
+      flex-shrink: 0;
+      width: 76px;
+      height: 64px;
+      border-radius: 18px;
+      border: 1px solid var(--oc-sym-border);
+      background: #FFFFFF;
+      padding: 8px 4px 6px;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      cursor: pointer;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .mood-pill input {
+      display: none;
+    }
+
+    .mood-pill .emoji {
+      font-size: 26px;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .mood-pill p {
+      margin: 0;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--oc-sym-text);
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    .mood-pill:has(input:checked) {
+      background: var(--oc-sym-selected-gradient);
+      border: var(--oc-sym-selected-border);
+    }
+
+    .mood-pill:has(input:checked)::after {
+      content: "✓";
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--oc-sym-selected-check);
+      color: #fff;
+      font-size: 9px;
+      font-weight: 700;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 4px rgba(246, 185, 64, 0.35);
+    }
+
+    /* 7. 想對暖伴說的話 */
+    .note-wrap {
+      position: relative;
+    }
+
+    .note-textarea {
+      width: 100%;
+      min-height: 120px;
+      padding: 14px 16px;
+      border: 1px solid var(--oc-sym-border);
+      border-radius: 20px;
+      font-size: 14px;
+      font-family: inherit;
+      line-height: 1.55;
+      resize: vertical;
+      background: var(--oc-sym-note-bg);
+      color: var(--oc-sym-text);
+    }
+
+    .note-textarea:focus {
+      outline: none;
+      border-color: var(--oc-sym-primary);
+      background: var(--oc-sym-note-bg);
+    }
+
+    .note-deco {
+      position: absolute;
+      right: 12px;
+      bottom: 10px;
+      font-size: 28px;
+      pointer-events: none;
+      opacity: 0.85;
+    }
+
+    /* 8. 底部送出區 */
+    .submit-tip {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      margin-bottom: 12px;
+    }
+
+    .submit-tip-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.9);
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(120, 80, 40, 0.06);
+    }
+
+    .submit-tip p {
+      margin: 0;
+      font-size: 12px;
+      color: var(--oc-sym-muted);
+      line-height: 1.55;
+    }
+
+    .submit-btn {
+      width: 100%;
+      height: 48px;
+      border: none;
+      border-radius: 999px;
+      background: var(--oc-sym-btn-gold);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(255, 179, 71, 0.35);
+    }
+
+    .submit-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    /* 9. 底部導覽列 — 統一樣式見 oncocare-responsive.css */
+
+    @media (min-width: 992px) {
+      .hero-card {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+
+<body class="oc-app">
+
+  <div class="oc-app-shell oc-app-shell--page">
+
+    <!-- 1. 頂部列 -->
+    <header class="top-bar">
+      <button type="button" class="back-btn" onclick="goHome()" aria-label="返回">‹</button>
+      <h1 class="top-title">症狀紀錄</h1>
+      <button type="button" class="history-btn" onclick="goHistory()">📋 紀錄歷史</button>
+    </header>
+
+    <!-- 2. Hero Banner -->
+    <section class="hero-card">
+      <div class="hero-text">
+        <h2><span class="hero-title-emoji" aria-hidden="true">☀️</span><span class="hero-title-text">今天身體還好嗎？</span></h2>
+        <p>每天記錄一點點，讓暖伴更了解你 💛</p>
+        <div class="date-pill" id="todayDate"></div>
+      </div>
+      <div class="hero-mascot" aria-hidden="true">
+        <img src="./assets/nuandown.png" alt="" decoding="async" />
+      </div>
+    </section>
+
+    <!-- 3. 今天有哪些不舒服？ -->
+    <section class="section-card symptom-section symptom-card">
+      <h3>
+        1. 今天有哪些不舒服？
+        <span class="sub">（可複選）</span>
+      </h3>
+      <div class="symptom-rows" id="symptomGrid">
+        <div class="symptom-grid">
+          <label class="symptom-option">
+            <input type="checkbox" name="symptom" value="發燒">
+            <span class="icon">🌡️</span>
+            <p>發燒</p>
+          </label>
+          <label class="symptom-option">
+            <input type="checkbox" name="symptom" value="疼痛">
+            <span class="icon">⚡</span>
+            <p>疼痛</p>
+          </label>
+          <label class="symptom-option">
+            <input type="checkbox" name="symptom" value="呼吸喘">
+            <span class="icon">🫁</span>
+            <p>呼吸喘</p>
+          </label>
+          <label class="symptom-option">
+            <input type="checkbox" name="symptom" value="噁心">
+            <span class="icon">🤢</span>
+            <p>噁心</p>
+          </label>
+        </div>
+        <div class="symptom-grid">
+          <label class="symptom-option">
+            <input type="checkbox" name="symptom" value="沒胃口">
+            <span class="icon">🍜</span>
+            <p>沒胃口</p>
+          </label>
+          <label class="symptom-option">
+            <input type="checkbox" name="symptom" value="腹瀉">
+            <span class="icon">🚽</span>
+            <p>腹瀉</p>
+          </label>
+          <label class="symptom-option">
+            <input type="checkbox" name="symptom" value="頭暈">
+            <span class="icon">😵</span>
+            <p>頭暈</p>
+          </label>
+          <label class="symptom-option">
+            <input type="checkbox" name="symptom" value="疲倦">
+            <span class="icon">😴</span>
+            <p>疲倦</p>
+          </label>
+        </div>
+      </div>
+      <p class="hint-text">✎ 如果沒有不舒服，可以不選擇</p>
+    </section>
+
+    <div class="pain-temp-row">
+      <!-- 2. 疼痛程度 -->
+      <section class="section-card pain-card">
+        <h3>
+          2. 疼痛程度
+          <span class="sub">（0 = 完全不痛，10 = 最嚴重）</span>
+        </h3>
+        <div class="pain-card-body">
+          <div class="pain-scale" id="painScale">
+            <button type="button" class="pain-btn" data-pain="0">0</button>
+            <button type="button" class="pain-btn" data-pain="1">1</button>
+            <button type="button" class="pain-btn" data-pain="2">2</button>
+            <button type="button" class="pain-btn" data-pain="3">3</button>
+            <button type="button" class="pain-btn" data-pain="4">4</button>
+            <button type="button" class="pain-btn" data-pain="5">5</button>
+            <button type="button" class="pain-btn active" data-pain="6">6</button>
+            <button type="button" class="pain-btn" data-pain="7">7</button>
+            <button type="button" class="pain-btn" data-pain="8">8</button>
+            <button type="button" class="pain-btn" data-pain="9">9</button>
+            <button type="button" class="pain-btn" data-pain="10">10</button>
+          </div>
+          <div class="pain-result" id="painResult">
+            <span class="pain-result-line">😟 中度疼痛</span>
+            <span class="pain-result-score">6 / 10 分</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. 今日體溫 -->
+      <section class="section-card temp-section-card temperature-card">
+        <h3>
+          3. 今日體溫
+        </h3>
+        <div class="temp-display-wrap">
+          <div class="temp-display">
+            <span class="temp-emoji" aria-hidden="true">🌡️</span>
+            <span id="temperatureValue" class="temperature-value">37.2</span>
+            <span class="temp-unit">°C</span>
+          </div>
+          <div class="temp-controls">
+            <button type="button" id="tempDown" class="temp-btn temp-btn--down" aria-label="減少 0.1 度">−</button>
+            <button type="button" id="tempUp" class="temp-btn temp-btn--up" aria-label="增加 0.1 度">+</button>
+          </div>
+        </div>
+        <div id="tempAlert" class="temp-alert temp-status normal">
+          ✅ 體溫正常，請持續觀察身體狀況
+        </div>
+      </section>
+    </div>
+
+    <!-- 4. 今天狀態如何？ -->
+    <section class="section-card status-card">
+      <h3>
+        4. 今天狀態如何？
+      </h3>
+
+      <div class="status-row">
+        <div class="status-row-label">
+          <span class="status-row-icon" aria-hidden="true">🍽️</span>
+          <span>食慾</span>
+        </div>
+        <div class="status-options status-options--3">
+          <label class="status-option">
+            <input type="radio" name="appetite" value="吃不下">
+            <span class="status-emoji" aria-hidden="true">🥣</span>
+            <p>吃不下</p>
+          </label>
+          <label class="status-option">
+            <input type="radio" name="appetite" value="普通" checked>
+            <span class="status-emoji" aria-hidden="true">🍲</span>
+            <p>普通</p>
+          </label>
+          <label class="status-option">
+            <input type="radio" name="appetite" value="胃口不錯">
+            <span class="status-emoji" aria-hidden="true">🍰</span>
+            <p>胃口不錯</p>
+          </label>
+        </div>
+      </div>
+
+      <div class="status-row">
+        <div class="status-row-label">
+          <span class="status-row-icon" aria-hidden="true">🌙</span>
+          <span>睡眠</span>
+        </div>
+        <div class="status-options status-options--3">
+          <label class="status-option">
+            <input type="radio" name="sleep" value="睡不好">
+            <span class="status-emoji" aria-hidden="true">😴</span>
+            <p>睡不好</p>
+          </label>
+          <label class="status-option">
+            <input type="radio" name="sleep" value="普通" checked>
+            <span class="status-emoji" aria-hidden="true">💤</span>
+            <p>普通</p>
+          </label>
+          <label class="status-option">
+            <input type="radio" name="sleep" value="睡得很好">
+            <span class="status-emoji" aria-hidden="true">☀️</span>
+            <p>睡得很好</p>
+          </label>
+        </div>
+      </div>
+
+      <div class="status-row status-row--activity">
+        <div class="status-row-label">
+          <span class="status-row-icon" aria-hidden="true">🚶</span>
+          <span class="label-multiline">今日活動能力</span>
+        </div>
+        <div class="status-options-wrap">
+          <div class="status-options status-options--4 activity-options">
+            <label class="status-option activity-option activity-option--80">
+              <input type="radio" name="activityAbility" value="80">
+              <span class="activity-pct">80%</span>
+              <span class="activity-tag">活動佳</span>
+            </label>
+            <label class="status-option activity-option activity-option--60">
+              <input type="radio" name="activityAbility" value="60" checked>
+              <span class="activity-pct">60%</span>
+              <span class="activity-tag">尚可</span>
+            </label>
+            <label class="status-option activity-option activity-option--40">
+              <input type="radio" name="activityAbility" value="40">
+              <span class="activity-pct">40%</span>
+              <span class="activity-tag">普通</span>
+            </label>
+            <label class="status-option activity-option activity-option--20">
+              <input type="radio" name="activityAbility" value="20">
+              <span class="activity-pct">20%</span>
+              <span class="activity-tag">需休息</span>
+            </label>
+          </div>
+          <p class="activity-ability-desc" id="activityAbilityDesc">可完成部分日常活動</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 今天的心情如何？ -->
+    <section class="section-card mood-section-card">
+      <h3>
+        5. 今天的心情如何？
+      </h3>
+      <div class="mood-scroll" id="moodScroll">
+        <label class="mood-pill">
+          <input type="radio" name="mood" value="還不錯" checked>
+          <span class="emoji" aria-hidden="true">😊</span>
+          <p>還不錯</p>
+        </label>
+        <label class="mood-pill">
+          <input type="radio" name="mood" value="普通">
+          <span class="emoji" aria-hidden="true">😐</span>
+          <p>普通</p>
+        </label>
+        <label class="mood-pill">
+          <input type="radio" name="mood" value="有點低落">
+          <span class="emoji" aria-hidden="true">😔</span>
+          <p>有點低落</p>
+        </label>
+        <label class="mood-pill">
+          <input type="radio" name="mood" value="焦慮不安">
+          <span class="emoji" aria-hidden="true">😟</span>
+          <p>焦慮不安</p>
+        </label>
+        <label class="mood-pill">
+          <input type="radio" name="mood" value="很難受">
+          <span class="emoji" aria-hidden="true">😣</span>
+          <p>很難受</p>
+        </label>
+      </div>
+    </section>
+
+    <!-- 6. 想對暖伴說的話 -->
+    <section class="section-card note-section-card">
+      <h3>
+        6. 想對暖伴說的話
+        <span class="sub">（選填）</span>
+      </h3>
+      <div class="note-wrap">
+        <textarea
+          id="noteInput"
+          class="note-textarea"
+          placeholder="可以描述今天其他不舒服的地方、心情感受，或任何想對暖伴說的話..."
+        ></textarea>
+        <span class="note-deco" aria-hidden>🫶</span>
+      </div>
+    </section>
+
+    <!-- 8. 底部送出區 -->
+    <section class="submit-card">
+      <div class="submit-tip">
+        <span class="submit-tip-icon">💛</span>
+        <p>
+          謝謝你記錄今天的狀況，暖伴會一直陪著你 💛<br>
+          記錄完成後，暖伴會幫你追蹤身體狀況喔！
+        </p>
+      </div>
+      <button type="button" class="submit-btn" id="submitBtn" onclick="saveSymptom()">
+        送出紀錄
+      </button>
+    </section>
+
+  </div>
+
+  <!-- 9. 底部導覽列 -->
+  <nav class="oc-bottom-nav bottom-nav oc-bottom-tabbar oc-nav--app" aria-label="主要導覽">
+    <button type="button" class="nav-item" onclick="goPage('home.html')">
+      <span class="nav-icon">🏠</span>
+      首頁
+    </button>
+    <button type="button" class="nav-item active">
+      <span class="nav-icon">📋</span>
+      紀錄
+    </button>
+    <button type="button" class="nav-item nav-ai" onclick="goPage('ai-chat.html')">
+      <span class="nav-icon-wrap"><span class="nav-icon">💬</span></span>
+      小暖
+    </button>
+    <button type="button" class="nav-item" onclick="goPage('resources.html')">
+      <span class="nav-icon">📚</span>
+      資源
+    </button>
+    <button type="button" class="nav-item" onclick="goPage('login.html')">
+      <span class="nav-icon">👤</span>
+      更多
+    </button>
+  </nav>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getFirestore,
+      collection,
+      addDoc,
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import {
+      getAuth,
+      onAuthStateChanged,
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import {
+      calculateEnergy,
+      getActivityAbilityDesc,
+    } from "./energy-score.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyARJk10XNesvJoRP00ewTTH3riCJzJV59c",
+      authDomain: "oncocare-fdc62.firebaseapp.com",
+      projectId: "oncocare-fdc62",
+      storageBucket: "oncocare-fdc62.firebasestorage.app",
+      messagingSenderId: "679215823779",
+      appId: "1:679215823779:web:92184d64a4b45f1ca73816",
+      measurementId: "G-B0QW9C2C1Q",
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const auth = getAuth(app);
+
+    let currentUser = null;
+    let selectedPain = 6;
+
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        currentUser = user;
+      } else {
+        alert("請先登入");
+        window.location.href = "login.html";
+      }
+    });
+
+    function redirectToHome() {
+      window.location.replace("home.html");
+    }
+
+    window.goHome = function () {
+      redirectToHome();
+    };
+
+    window.goHistory = function () {
+      window.location.replace("trend.html");
+    };
+
+    window.goPage = function (url) {
+      window.location.replace(url);
+    };
+
+    function getSelectedSymptoms() {
+      return Array.from(
+        document.querySelectorAll('input[name="symptom"]:checked')
+      ).map((el) => el.value);
+    }
+
+    function getSelectedMood() {
+      const checked = document.querySelector('input[name="mood"]:checked');
+      return checked ? checked.value : "";
+    }
+
+    const moodScrollDrag = { moved: false };
+
+    function initMoodScrollDrag() {
+      const scroll = document.getElementById("moodScroll");
+      if (!scroll) return;
+
+      let tracking = false;
+      let didDrag = false;
+      let startX = 0;
+      let scrollStart = 0;
+      const DRAG_THRESHOLD = 8;
+
+      scroll.addEventListener("pointerdown", (e) => {
+        if (e.pointerType === "mouse" && e.button !== 0) return;
+        tracking = true;
+        didDrag = false;
+        moodScrollDrag.moved = false;
+        startX = e.clientX;
+        scrollStart = scroll.scrollLeft;
+      });
+
+      scroll.addEventListener("pointermove", (e) => {
+        if (!tracking) return;
+        const dx = e.clientX - startX;
+        if (!didDrag && Math.abs(dx) > DRAG_THRESHOLD) {
+          didDrag = true;
+          moodScrollDrag.moved = true;
+          scroll.classList.add("is-dragging");
+          try {
+            scroll.setPointerCapture(e.pointerId);
+          } catch (_) {
+            /* 略過 */
+          }
+        }
+        if (didDrag) {
+          e.preventDefault();
+          scroll.scrollLeft = scrollStart - dx;
+        }
+      });
+
+      const endDrag = (e) => {
+        if (!tracking) return;
+        tracking = false;
+        scroll.classList.remove("is-dragging");
+        try {
+          scroll.releasePointerCapture(e.pointerId);
+        } catch (_) {
+          /* 略過 */
+        }
+
+        if (didDrag) {
+          window.setTimeout(() => {
+            moodScrollDrag.moved = false;
+          }, 300);
+        } else {
+          moodScrollDrag.moved = false;
+        }
+      };
+
+      scroll.addEventListener("pointerup", endDrag);
+      scroll.addEventListener("pointercancel", endDrag);
+
+      scroll.querySelectorAll(".mood-pill").forEach((pill) => {
+        pill.addEventListener("click", (e) => {
+          if (moodScrollDrag.moved) {
+            e.preventDefault();
+            e.stopPropagation();
+          }
+        });
+      });
+    }
+
+    initMoodScrollDrag();
+
+    function getSelectedRadio(name) {
+      const checked = document.querySelector(`input[name="${name}"]:checked`);
+      return checked ? checked.value : "";
+    }
+
+    function getPainScore() {
+      const active = document.querySelector(".pain-btn.active");
+      return active ? Number(active.dataset.pain) : 0;
+    }
+
+    function updatePainUI(score) {
+      selectedPain = score;
+      const painResult = document.getElementById("painResult");
+      let level = "無疼痛";
+      let emoji = "😊";
+
+      if (score >= 1 && score <= 3) {
+        level = "輕微疼痛";
+        emoji = "🙂";
+      } else if (score >= 4 && score <= 6) {
+        level = "中度疼痛";
+        emoji = "😟";
+      } else if (score >= 7) {
+        level = "嚴重疼痛";
+        emoji = "😭";
+      }
+
+      painResult.innerHTML = `
+        <span class="pain-result-line">${emoji} ${level}</span>
+        <span class="pain-result-score">${score} / 10 分</span>
+      `;
+    }
+
+    function clampTemperature(value) {
+      const num = Math.round(Number(value) * 10) / 10;
+      if (Number.isNaN(num)) return 37.2;
+      return Math.min(42, Math.max(35, num));
+    }
+
+    function formatTemperature(value) {
+      return clampTemperature(value).toFixed(1);
+    }
+
+    function getTemperatureValue() {
+      return clampTemperature(
+        document.getElementById("temperatureValue").textContent
+      );
+    }
+
+    function setTemperatureValue(value) {
+      document.getElementById("temperatureValue").textContent =
+        formatTemperature(value);
+      updateTempAlert();
+    }
+
+    function updateTempAlert() {
+      const tempAlert = document.getElementById("tempAlert");
+      const temp = getTemperatureValue();
+
+      if (temp >= 38) {
+        tempAlert.className = "temp-alert temp-status fever";
+        tempAlert.textContent = "🚨 疑似發燒，請盡快聯繫醫療團隊";
+      } else if (temp >= 37.5) {
+        tempAlert.className = "temp-alert temp-status caution";
+        tempAlert.textContent = "⚠️ 體溫偏高，請注意補充水分";
+      } else {
+        tempAlert.className = "temp-alert temp-status normal";
+        tempAlert.textContent = "✅ 體溫正常，請持續觀察身體狀況";
+      }
+    }
+
+    function selectPainButton(button) {
+      if (!button || !button.dataset.pain) return;
+      document
+        .querySelectorAll(".pain-btn")
+        .forEach((btn) => btn.classList.remove("active"));
+      button.classList.add("active");
+      updatePainUI(Number(button.dataset.pain));
+    }
+
+    document.querySelectorAll(".pain-btn").forEach((button) => {
+      button.addEventListener("click", () => {
+        selectPainButton(button);
+      });
+    });
+
+    document.getElementById("tempUp").addEventListener("click", () => {
+      setTemperatureValue(getTemperatureValue() + 0.1);
+    });
+
+    document.getElementById("tempDown").addEventListener("click", () => {
+      setTemperatureValue(getTemperatureValue() - 0.1);
+    });
+
+    function updateActivityAbilityDesc() {
+      const selected = getSelectedRadio("activityAbility");
+      const descEl = document.getElementById("activityAbilityDesc");
+      if (!descEl) return;
+      descEl.textContent = getActivityAbilityDesc(selected) || "請選擇今日活動能力";
+    }
+
+    document.querySelectorAll('input[name="activityAbility"]').forEach((input) => {
+      input.addEventListener("change", updateActivityAbilityDesc);
+    });
+    updateActivityAbilityDesc();
+
+    const todayDate = document.getElementById("todayDate");
+    const today = new Date();
+    const weekDays = ["日", "一", "二", "三", "四", "五", "六"];
+    const year = today.getFullYear();
+    const month = String(today.getMonth() + 1).padStart(2, "0");
+    const date = String(today.getDate()).padStart(2, "0");
+    const week = weekDays[today.getDay()];
+    todayDate.replaceChildren();
+    const dateIcon = document.createElement("span");
+    dateIcon.className = "date-pill-icon";
+    dateIcon.setAttribute("aria-hidden", "true");
+    dateIcon.textContent = "📅";
+    const dateText = document.createElement("span");
+    dateText.className = "date-pill-text";
+    dateText.textContent = `${year} / ${month} / ${date}（${week}）`;
+    todayDate.append(dateIcon, dateText);
+
+    window.saveSymptom = async function () {
+      if (!currentUser) {
+        alert("請先登入");
+        window.location.href = "login.html";
+        return;
+      }
+
+      const submitBtn = document.getElementById("submitBtn");
+      submitBtn.disabled = true;
+
+      try {
+        const temperature = getTemperatureValue();
+        const pain = getPainScore();
+        const mood = getSelectedMood();
+        const symptoms = getSelectedSymptoms();
+        const note = document.getElementById("noteInput").value.trim();
+        const distress = pain;
+        const appetite = getSelectedRadio("appetite");
+        const sleep = getSelectedRadio("sleep");
+        const activityAbility = getSelectedRadio("activityAbility");
+        const painScore = pain;
+
+        const { energyPercent, energyStatus } = calculateEnergy({
+          activityAbility,
+          sleep,
+          appetite,
+          mood,
+          painScore,
+          temperature,
+        });
+
+        if (!mood) {
+          alert("請選擇今日心情");
+          submitBtn.disabled = false;
+          return;
+        }
+
+        if (temperature >= 38) {
+          alert("⚠️ 您目前有發燒情形，建議盡快就醫");
+        }
+
+        await addDoc(collection(db, "symptoms"), {
+          userId: currentUser.uid,
+          userEmail: currentUser.email,
+          temperature: temperature,
+          feverAlert: temperature >= 38,
+          pain: pain,
+          painScore: painScore,
+          painLocation: symptoms.join("、"),
+          mood: mood,
+          distress: distress,
+          appetite: appetite,
+          sleep: sleep,
+          activityAbility: activityAbility,
+          energyLevel: activityAbility,
+          energyPercent: energyPercent,
+          energyStatus: energyStatus,
+          note: note,
+          createdAt: new Date(),
+        });
+
+        alert("症狀已成功儲存！");
+        setTimeout(function () {
+          redirectToHome();
+        }, 50);
+      } catch (error) {
+        console.error(error);
+        alert("儲存失敗：" + error.message);
+        submitBtn.disabled = false;
+      }
+    };
+
+    updateTempAlert();
+    updatePainUI(selectedPain);
+  </script>
+</body>
+</html>

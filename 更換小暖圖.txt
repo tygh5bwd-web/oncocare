@@ -1,0 +1,30 @@
+【更換 Hero 小暖圖 — 三步驟】
+
+① Photoroom 匯出
+   - 選「透明背景」
+   - 格式選 PNG（不要 JPG）
+   - 存到「下載」資料夾，檔名例如：小暖.png
+
+② 複製到專案（二擇一）
+
+   方法 A（建議，最簡單）：
+   把 PNG 複製成下面檔名（覆蓋舊檔）：
+     C:\Users\88698\Desktop\Oncocare製作\assets\hero-nuan.png
+     （可順便複製到 public\assets\hero-nuan.png）
+
+   方法 B（用指令安裝）：
+   在 PowerShell 執行（把路徑改成你的 PNG）：
+     cd "C:\Users\88698\Desktop\Oncocare製作"
+     node scripts/install-hero-nuan.mjs "C:\Users\88698\Downloads\小暖.png"
+
+③ 重新整理
+   - 用瀏覽器開 home.html（建議用本機伺服器，不要 file://）
+   - 按 Ctrl + F5 強制重新整理
+
+   若畫面還是舊的，再執行一次：
+     npm run build:deploy
+   然後再 Ctrl + F5
+
+注意：
+- 不要只在聊天視窗貼圖，貼圖會變成黑底 JPEG，網頁會变淡或破圖。
+- 一定要從 Photoroom「匯出 PNG」後，用檔案總管複製到專案。

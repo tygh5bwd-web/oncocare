@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI 聊伴 — 暖伴 OncoCare</title>
+  <link rel="stylesheet" href="oncocare-responsive.css?v=20260616">
+  <style>
+    .oc-chat-send {
+      flex-shrink: 0;
+      min-height: 44px;
+      min-width: 64px;
+      padding: 12px 14px;
+      border: none;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #FFD54F, #FF9F0A);
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body class="oc-app">
+
+  <div class="oc-app-shell oc-app-shell--page">
+    <header class="oc-top-bar">
+      <button type="button" class="oc-back-btn" onclick="goPage('home.html')" aria-label="返回">‹</button>
+      <h1 class="oc-top-title">AI 聊伴</h1>
+      <span></span>
+    </header>
+
+    <section class="oc-hero-card">
+      <h2>💬 24 小時暖心陪伴</h2>
+      <p>想聊聊心情、治療擔憂或日常小事都可以。此為示範介面，訊息僅顯示在本機。</p>
+    </section>
+
+    <div class="oc-chat-layout">
+      <div class="oc-chat-messages" id="chatMessages" aria-live="polite">
+        <div class="oc-chat-bubble bot">你好，我是暖伴 AI 夥伴 🌻 今天過得怎麼樣？</div>
+      </div>
+      <div class="oc-chat-input-row">
+        <input type="text" id="chatInput" placeholder="輸入想說的話…" maxlength="500">
+        <button type="button" class="oc-chat-send" id="chatSend">送出</button>
+      </div>
+    </div>
+  </div>
+
+  <nav class="oc-bottom-nav bottom-nav oc-bottom-tabbar oc-nav--app" aria-label="主要導覽">
+    <button type="button" class="nav-item" onclick="goPage('home.html')">
+      <span class="nav-icon">🏠</span>
+      首頁
+    </button>
+    <button type="button" class="nav-item" onclick="goPage('symptom.html')">
+      <span class="nav-icon">📋</span>
+      紀錄
+    </button>
+    <button type="button" class="nav-item nav-ai active">
+      <span class="nav-icon-wrap"><span class="nav-icon">💬</span></span>
+      小暖
+    </button>
+    <button type="button" class="nav-item" onclick="goPage('resources.html')">
+      <span class="nav-icon">📚</span>
+      資源
+    </button>
+    <button type="button" class="nav-item" onclick="goPage('login.html')">
+      <span class="nav-icon">👤</span>
+      更多
+    </button>
+  </nav>
+
+  <script>
+    window.goPage = function (url) {
+      window.location.href = url;
+    };
+
+    const chatMessages = document.getElementById("chatMessages");
+    const chatInput = document.getElementById("chatInput");
+    const chatSend = document.getElementById("chatSend");
+
+    const botReplies = [
+      "謝謝你願意分享，我在這裡陪著你。",
+      "聽起來很不容易，給自己一點休息的時間也很好。",
+      "你的感受很重要，一步一步來就可以。",
+      "如果需要，也可以和醫護團隊或家人聊聊喔。",
+    ];
+
+    function appendBubble(text, role) {
+      const div = document.createElement("div");
+      div.className = "oc-chat-bubble " + role;
+      div.textContent = text;
+      chatMessages.appendChild(div);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    function sendMessage() {
+      const text = chatInput.value.trim();
+      if (!text) return;
+      appendBubble(text, "user");
+      chatInput.value = "";
+      setTimeout(() => {
+        const reply =
+          botReplies[Math.floor(Math.random() * botReplies.length)];
+        appendBubble(reply, "bot");
+      }, 600);
+    }
+
+    chatSend.addEventListener("click", sendMessage);
+    chatInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") sendMessage();
+    });
+  </script>
+</body>
+</html>

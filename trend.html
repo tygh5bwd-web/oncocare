@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>症狀趨勢圖 — 暖伴 OncoCare</title>
+
+<link rel="stylesheet" href="oncocare-responsive.css?v=20260616">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+body.oc-app {
+  margin: 0;
+  padding: 0;
+}
+
+.oc-simple-page h1 {
+  text-align: center;
+  color: var(--oc-primary);
+  font-size: clamp(20px, 5vw, 26px);
+}
+
+.oc-simple-page .chart-wrap {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  height: min(280px, 50vw);
+  max-height: 320px;
+}
+
+.oc-simple-page canvas {
+  max-width: 100%;
+}
+
+.oc-simple-page .oc-btn {
+  margin-top: 8px;
+}
+</style>
+</head>
+
+<body class="oc-app">
+
+<div class="oc-app-shell oc-app-shell--page">
+
+<div class="oc-simple-page">
+
+<h1>症狀趨勢圖</h1>
+
+<div class="oc-card">
+  <h2>體溫變化</h2>
+  <div class="chart-wrap">
+    <canvas id="temperatureChart"></canvas>
+  </div>
+</div>
+
+<div class="oc-card">
+  <h2>心理壓力變化</h2>
+  <div class="chart-wrap">
+    <canvas id="distressChart"></canvas>
+  </div>
+</div>
+
+<button type="button" class="oc-btn" onclick="goHome()">回首頁</button>
+
+</div>
+
+</div>
+
+<script>
+function goHome() {
+  window.location.href = "home.html";
+}
+</script>
+
+</body>
+</html>

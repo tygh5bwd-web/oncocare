@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>今日健康摘要 — 暖伴 OncoCare</title>
+  <link rel="stylesheet" href="oncocare-responsive.css?v=20260616">
+  <style>
+    :root {
+      --ts-bg: #FFFCF8;
+      --ts-text: #3A2414;
+      --ts-muted: #8A6E5A;
+      --ts-sage: #4F8F6A;
+      --ts-sage-light: #A8CDB4;
+      --ts-sage-soft: rgba(79, 143, 106, 0.14);
+      --ts-sage-bg: #EAF6EE;
+      --ts-orange: #C47A2A;
+      --ts-primary: #FF9F0A;
+      --ts-radius: 24px;
+      --ts-shadow: 0 8px 28px rgba(168, 132, 88, 0.07);
+    }
+
+    body.oc-app {
+      background: var(--ts-bg);
+    }
+
+    .ts-page {
+      padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 24px);
+    }
+
+    .ts-page .oc-top-title {
+      color: var(--ts-sage);
+      font-weight: 700;
+    }
+
+    .ts-main {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .ts-card {
+      border-radius: var(--ts-radius);
+      box-shadow: var(--ts-shadow);
+      box-sizing: border-box;
+    }
+
+    .ts-card-title {
+      margin: 0 0 12px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ts-orange);
+    }
+
+    .ts-card-title--sage {
+      color: var(--ts-sage);
+    }
+
+    .ts-card-title--pink {
+      color: #C98E88;
+    }
+
+    /* A. 今日總結 */
+    .ts-summary-card {
+      padding: 18px 18px 16px;
+      background: var(--oc-hero-banner-gradient);
+      border: 1px solid rgba(240, 213, 142, 0.18);
+    }
+
+    .ts-summary-text {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.65;
+      color: var(--ts-text);
+    }
+
+    .ts-energy-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 14px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(255, 159, 10, 0.35);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ts-muted);
+      box-shadow: 0 2px 8px rgba(255, 159, 10, 0.08);
+    }
+
+    .ts-energy-badge strong {
+      color: var(--ts-primary);
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ts-energy-badge.is-empty {
+      border-color: rgba(79, 143, 106, 0.35);
+    }
+
+    .ts-energy-badge.is-empty strong {
+      color: var(--ts-sage);
+    }
+
+    /* C. 本週紀錄 */
+    .ts-week-card {
+      padding: 18px 16px 16px;
+      background: linear-gradient(180deg, #FFFFFF 0%, #FFFBF5 100%);
+      border: 1px solid rgba(79, 143, 106, 0.16);
+    }
+
+    .ts-week-body {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .ts-ring-wrap {
+      flex-shrink: 0;
+      width: 88px;
+      height: 88px;
+      position: relative;
+    }
+
+    .ts-ring-svg {
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+    }
+
+    .ts-ring-bg {
+      fill: none;
+      stroke: rgba(79, 143, 106, 0.16);
+      stroke-width: 8;
+    }
+
+    .ts-ring-fill {
+      fill: none;
+      stroke: var(--ts-sage);
+      stroke-width: 8;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 0.6s ease;
+    }
+
+    .ts-ring-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      line-height: 1.1;
+    }
+
+    .ts-ring-nums {
+      display: flex;
+      align-items: baseline;
+      gap: 1px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ts-ring-num {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--ts-sage);
+    }
+
+    .ts-ring-slash,
+    .ts-ring-den {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ts-muted);
+    }
+
+    .ts-ring-unit {
+      margin-top: 2px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ts-muted);
+    }
+
+    .ts-week-info-title {
+      margin: 0 0 4px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ts-text);
+    }
+
+    .ts-week-info-desc {
+      margin: 0;
+      font-size: 12px;
+      line-height: 1.55;
+      color: var(--ts-muted);
+    }
+
+    .ts-week-days {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .ts-day-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      min-width: 0;
+    }
+
+    .ts-day-label {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--ts-muted);
+    }
+
+    .ts-day-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      background: rgba(79, 143, 106, 0.12);
+      color: transparent;
+      box-sizing: border-box;
+    }
+
+    .ts-day-dot.is-done {
+      background: var(--ts-sage);
+      color: #fff;
+    }
+
+    .ts-day-dot.is-today:not(.is-done) {
+      border: 2px solid var(--ts-sage-light);
+      background: rgba(255, 255, 255, 0.9);
+    }
+
+    /* D. 小暖悄悄話 */
+    .ts-whisper-card {
+      position: relative;
+      overflow: hidden;
+      padding: 18px 16px 16px;
+      background: linear-gradient(135deg, #FFFEFB 0%, #FFF6F0 48%, #FDEBF0 100%);
+      border: 1px solid rgba(232, 196, 188, 0.22);
+    }
+
+    .ts-whisper-card .ts-card-title,
+    .ts-whisper-card .ts-whisper-text {
+      position: relative;
+      z-index: 2;
+    }
+
+    .ts-whisper-watermark {
+      position: absolute;
+      right: 6px;
+      top: 2px;
+      bottom: auto;
+      width: clamp(84px, 28vw, 112px);
+      height: auto;
+      opacity: 0.42;
+      pointer-events: none;
+      z-index: 1;
+      object-fit: contain;
+      object-position: right top;
+      user-select: none;
+    }
+
+    .ts-whisper-text {
+      margin: 0;
+      max-width: calc(100% - clamp(68px, 24vw, 96px));
+      font-size: 14px;
+      line-height: 1.65;
+      color: var(--ts-muted);
+    }
+
+    /* 底部按鈕 */
+    .ts-chat-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      min-height: 48px;
+      margin-top: 4px;
+      padding: 0 20px;
+      border: none;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #FFD080 0%, #FFAE42 55%, #FF9F0A 100%);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(255, 159, 10, 0.24);
+      font-family: inherit;
+    }
+
+    .ts-chat-btn:active {
+      transform: translateY(1px);
+    }
+
+    .ts-loading {
+      color: var(--ts-muted);
+      font-size: 13px;
+      text-align: center;
+      padding: 24px 0;
+    }
+  </style>
+</head>
+<body class="oc-app">
+  <div class="oc-app-shell oc-app-shell--page ts-page">
+    <header class="oc-top-bar">
+      <button type="button" class="oc-back-btn" onclick="goPage('home.html')" aria-label="返回">‹</button>
+      <h1 class="oc-top-title">🌿 今日健康摘要</h1>
+      <span aria-hidden="true" style="width:40px"></span>
+    </header>
+
+    <main class="ts-main" id="tsMain" hidden>
+      <section class="ts-card ts-summary-card" aria-labelledby="tsSummaryTitle">
+        <h2 class="ts-card-title" id="tsSummaryTitle">🌼 今日總結</h2>
+        <p class="ts-summary-text" id="tsSummaryText">—</p>
+        <div class="ts-energy-badge" id="tsEnergyBadge" hidden>
+          <span aria-hidden="true">🔋</span>
+          <span>身體能量 <strong id="tsEnergyValue">—</strong></span>
+        </div>
+      </section>
+
+      <section class="ts-card ts-week-card" aria-labelledby="tsWeekTitle">
+        <h2 class="ts-card-title ts-card-title--sage" id="tsWeekTitle">🗓️ 本週紀錄</h2>
+        <div class="ts-week-body">
+          <div class="ts-ring-wrap" aria-hidden="true">
+            <svg class="ts-ring-svg" viewBox="0 0 100 100">
+              <circle class="ts-ring-bg" cx="50" cy="50" r="42"></circle>
+              <circle class="ts-ring-fill" id="tsRingFill" cx="50" cy="50" r="42"
+                stroke-dasharray="263.89" stroke-dashoffset="263.89"></circle>
+            </svg>
+            <div class="ts-ring-center">
+              <div class="ts-ring-nums">
+                <span class="ts-ring-num" id="tsRingNum">0</span>
+                <span class="ts-ring-slash">/</span>
+                <span class="ts-ring-den">7</span>
+              </div>
+              <span class="ts-ring-unit">天</span>
+            </div>
+          </div>
+          <div>
+            <p class="ts-week-info-title">症狀紀錄完成</p>
+            <p class="ts-week-info-desc" id="tsWeekDesc">持續紀錄，幫助你更了解身體變化</p>
+          </div>
+        </div>
+        <div class="ts-week-days" id="tsWeekDays" aria-label="本週紀錄天數"></div>
+      </section>
+
+      <section class="ts-card ts-whisper-card" aria-labelledby="tsWhisperTitle">
+        <h2 class="ts-card-title ts-card-title--pink" id="tsWhisperTitle">💗 小暖悄悄話</h2>
+        <p class="ts-whisper-text" id="tsWhisperText">—</p>
+        <img
+          class="ts-whisper-watermark"
+          src="./assets/nuanstar.png"
+          alt=""
+          aria-hidden="true"
+          decoding="async"
+        />
+      </section>
+
+      <button type="button" class="ts-chat-btn" onclick="goPage('ai-chat.html')">
+        <span aria-hidden="true">💬</span>
+        和小暖聊聊
+      </button>
+    </main>
+
+    <p class="ts-loading" id="tsLoading">載入中…</p>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import {
+      getFirestore,
+      collection,
+      query,
+      where,
+      orderBy,
+      limit,
+      getDocs,
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import { resolveEnergyFromRecord } from "./energy-score.js";
+
+    window.goPage = function (url) {
+      window.location.href = url;
+    };
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyARJk10XNesvJoRP00ewTTH3riCJzJV59c",
+      authDomain: "oncocare-fdc62.firebaseapp.com",
+      projectId: "oncocare-fdc62",
+      storageBucket: "oncocare-fdc62.firebasestorage.app",
+      messagingSenderId: "679215823779",
+      appId: "1:679215823779:web:92184d64a4b45f1ca73816",
+      measurementId: "G-B0QW9C2C1Q",
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    const RING_CIRC = 2 * Math.PI * 42;
+    const DAY_LABELS = ["一", "二", "三", "四", "五", "六", "日"];
+
+    const WHISPER_POOL = [
+      "今天已經很努力了，不舒服的日子也沒關係，小暖會一直陪著你 💗",
+      "不用急著變好，一步一步走就很棒。",
+      "身體在說話，我們一起慢慢聽見它。",
+      "您並不孤單，小暖一直都在這裡。",
+      "照顧自己，也是照顧家人的方式之一。",
+    ];
+
+    function getWeekStart(date = new Date()) {
+      const d = new Date(date);
+      const day = d.getDay();
+      const diff = day === 0 ? 6 : day - 1;
+      d.setHours(0, 0, 0, 0);
+      d.setDate(d.getDate() - diff);
+      return d;
+    }
+
+    function toDateKey(date) {
+      const y = date.getFullYear();
+      const m = String(date.getMonth() + 1).padStart(2, "0");
+      const d = String(date.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    function parseCreatedAt(value) {
+      if (!value) return null;
+      if (value.toDate) return value.toDate();
+      const d = new Date(value);
+      return Number.isNaN(d.getTime()) ? null : d;
+    }
+
+    function getBodyEnergyPercent(data) {
+      const resolved = resolveEnergyFromRecord(data);
+      return resolved?.energyPercent ?? null;
+    }
+
+    function buildSummaryText(data) {
+      if (!data) {
+        return "今天還沒有留下身體紀錄，小暖在這裡陪著您。記錄一下感受，會更有助於照護。";
+      }
+
+      const energy = getBodyEnergyPercent(data);
+      const temp = parseFloat(data.temperature);
+      const mood = data.mood || "";
+
+      if (Number.isFinite(temp) && temp >= 38) {
+        return "今日體溫偏高，建議以休息為主，並持續留意身體變化。";
+      }
+      if (energy !== null && energy < 50) {
+        return "今天身體能量較低，建議以休息為主，照顧好自己就是最重要的事。";
+      }
+      if (mood.includes("差") || mood.includes("低")) {
+        return "今日心情較為起伏，給自己一點空白時間，慢慢調整節奏。";
+      }
+      if (energy !== null && energy >= 80) {
+        return "今天精神狀態不錯，維持規律作息與適度活動就很好。";
+      }
+      return "整體狀態平穩，維持日常節奏，記得適時補充水分與休息。";
+    }
+
+    function getWeekRecordKeys(records, weekStart) {
+      const keys = new Set();
+      for (const item of records) {
+        const created = parseCreatedAt(item.createdAt);
+        if (!created || created < weekStart) continue;
+        keys.add(toDateKey(created));
+      }
+      return keys;
+    }
+
+    function buildWeekDayStates(recordKeys, weekStart) {
+      const todayKey = toDateKey(new Date());
+      return DAY_LABELS.map((label, i) => {
+        const d = new Date(weekStart);
+        d.setDate(d.getDate() + i);
+        const key = toDateKey(d);
+        return {
+          label,
+          done: recordKeys.has(key),
+          isToday: key === todayKey,
+        };
+      });
+    }
+
+    function pickWhisper(data) {
+      if (!data) {
+        return "無論今天如何，都值得被溫柔對待。想聊聊的時候，小暖隨時在。";
+      }
+      const mood = data.mood || "";
+      if (mood.includes("差")) {
+        return "今天已經很努力了，不舒服的日子也沒關係，小暖會一直陪著你 💗";
+      }
+      if (Number.isFinite(parseFloat(data.temperature)) && parseFloat(data.temperature) >= 38) {
+        return "身體在提醒您慢下來，請記得休息，必要時尋求醫護協助。";
+      }
+      const idx = new Date().getDate() % WHISPER_POOL.length;
+      return WHISPER_POOL[idx];
+    }
+
+    function renderWeekDays(states) {
+      const container = document.getElementById("tsWeekDays");
+      container.replaceChildren();
+      for (const state of states) {
+        const item = document.createElement("div");
+        item.className = "ts-day-item";
+
+        const label = document.createElement("span");
+        label.className = "ts-day-label";
+        label.textContent = state.label;
+
+        const dot = document.createElement("span");
+        dot.className = "ts-day-dot";
+        if (state.done) {
+          dot.classList.add("is-done");
+          dot.textContent = "✓";
+          dot.setAttribute("aria-label", `${state.label} 已紀錄`);
+        } else {
+          dot.setAttribute("aria-label", `${state.label} 未紀錄`);
+          if (state.isToday) dot.classList.add("is-today");
+        }
+
+        item.append(label, dot);
+        container.appendChild(item);
+      }
+    }
+
+    function renderPage(todayData, weekDays, weekDayStates) {
+      const energy = getBodyEnergyPercent(todayData);
+      const summaryText = buildSummaryText(todayData);
+      const ringPct = weekDays / 7;
+
+      document.getElementById("tsSummaryText").textContent = summaryText;
+
+      const badge = document.getElementById("tsEnergyBadge");
+      const energyValue = document.getElementById("tsEnergyValue");
+      if (energy !== null) {
+        badge.hidden = false;
+        badge.classList.toggle("is-empty", false);
+        energyValue.textContent = `${energy}%`;
+      } else {
+        badge.hidden = false;
+        badge.classList.add("is-empty");
+        energyValue.textContent = "—";
+      }
+
+      document.getElementById("tsRingNum").textContent = String(weekDays);
+      document.getElementById("tsRingFill").style.strokeDashoffset = String(
+        RING_CIRC * (1 - ringPct)
+      );
+
+      document.getElementById("tsWeekDesc").textContent =
+        weekDays >= 5
+          ? "本週紀錄很完整，持續關注自己的身體變化"
+          : weekDays >= 1
+            ? "持續紀錄，幫助你更了解身體變化"
+            : "本週尚未留下紀錄，今天開始記錄吧";
+
+      renderWeekDays(weekDayStates);
+      document.getElementById("tsWhisperText").textContent = pickWhisper(todayData);
+
+      document.getElementById("tsLoading").hidden = true;
+      document.getElementById("tsMain").hidden = false;
+    }
+
+    onAuthStateChanged(auth, async (user) => {
+      if (!user) {
+        alert("請先登入");
+        window.location.href = "login.html";
+        return;
+      }
+
+      try {
+        const q = query(
+          collection(db, "symptoms"),
+          where("userId", "==", user.uid),
+          orderBy("createdAt", "desc"),
+          limit(40)
+        );
+        const result = await getDocs(q);
+        const records = result.docs.map((doc) => doc.data());
+
+        const todayKey = toDateKey(new Date());
+        const weekStart = getWeekStart();
+        const recordKeys = getWeekRecordKeys(records, weekStart);
+        const weekDays = recordKeys.size;
+        const weekDayStates = buildWeekDayStates(recordKeys, weekStart);
+
+        const todayData =
+          records.find((item) => {
+            const created = parseCreatedAt(item.createdAt);
+            return created && toDateKey(created) === todayKey;
+          }) || null;
+
+        renderPage(todayData, weekDays, weekDayStates);
+      } catch (err) {
+        console.error(err);
+        renderPage(null, 0, buildWeekDayStates(new Set(), getWeekStart()));
+      }
+    });
+  </script>
+</body>
+</html>

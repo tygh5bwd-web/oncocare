@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>功能開發中 — 暖伴 OncoCare</title>
+  <link rel="stylesheet" href="oncocare-responsive.css?v=20260616">
+  <style>
+    body.oc-app.oc-auth-page {
+      margin: 0;
+    }
+    .coming-card {
+      width: 100%;
+      max-width: 100%;
+      background: #fff;
+      border-radius: 28px;
+      padding: clamp(32px, 8vw, 48px) clamp(20px, 5vw, 32px);
+      text-align: center;
+      box-shadow: 0 12px 32px rgba(255, 184, 77, 0.15);
+      min-width: 0;
+    }
+    .coming-card .emoji { font-size: clamp(48px, 12vw, 64px); margin-bottom: 20px; }
+    .coming-card h1 {
+      margin: 0 0 12px;
+      font-size: clamp(18px, 4.5vw, 22px);
+      color: #5C4A3A;
+    }
+    .coming-card .feature {
+      font-size: 14px;
+      color: #FFB84D;
+      font-weight: 400;
+      opacity: .72;
+      margin-bottom: 16px;
+      overflow-wrap: break-word;
+    }
+    .coming-card p {
+      margin: 0 0 32px;
+      font-size: 16px;
+      color: #7A6B5C;
+      line-height: 1.6;
+    }
+    .coming-card .btn {
+      display: inline-block;
+      min-height: 44px;
+      padding: 14px 32px;
+      border: none;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #FFC96B, #FFB84D);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: 0 6px 20px rgba(255, 184, 77, 0.35);
+    }
+  </style>
+</head>
+<body class="oc-app oc-auth-page">
+  <div class="oc-app-shell oc-app-shell--page" style="min-height:100vh;display:flex;align-items:center;justify-content:center;">
+  <div class="coming-card oc-auth-box">
+    <div class="emoji">🌻</div>
+    <h1>功能開發中，敬請期待</h1>
+    <div class="feature" id="featureName"></div>
+    <p>我們正在用心準備這項功能，很快就會與您見面。</p>
+    <a class="btn" href="home.html" id="backHomeBtn">返回首頁</a>
+  </div>
+  </div>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const name = params.get("feature");
+    if (name) {
+      document.getElementById("featureName").textContent = name;
+    } else {
+      document.getElementById("featureName").style.display = "none";
+    }
+
+    function goHome() {
+      if (window.history.length > 1) {
+        history.back();
+        return;
+      }
+      const isDev =
+        location.protocol === "file:" ||
+        location.hostname === "localhost" ||
+        location.hostname === "127.0.0.1";
+      window.location.href = isDev ? "home.src.html" : "home.html";
+    }
+
+    document.getElementById("backHomeBtn").addEventListener("click", function (e) {
+      e.preventDefault();
+      goHome();
+    });
+  </script>
+</body>
+</html>

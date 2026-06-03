@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>照護資源 — 暖伴 OncoCare</title>
+  <link rel="stylesheet" href="oncocare-responsive.css?v=20260616">
+</head>
+<body class="oc-app">
+
+  <div class="oc-app-shell oc-app-shell--page">
+    <header class="oc-top-bar">
+      <button type="button" class="oc-back-btn" onclick="goPage('home.html')" aria-label="返回">‹</button>
+      <h1 class="oc-top-title">照護資源</h1>
+      <span></span>
+    </header>
+
+    <section class="oc-hero-card">
+      <h2>📚 實用照護資訊</h2>
+      <p>精選衛教文章與照護技巧，協助您與家人一起面對治療歷程。</p>
+    </section>
+
+    <div class="resource-grid oc-resource-grid" id="resourceGrid">
+      <article class="oc-resource-card" tabindex="0" onclick="openArticle('飲食')">
+        <span class="tag">飲食</span>
+        <h3>化療期間的飲食建議</h3>
+        <p>少量多餐、補充蛋白質與水分的小撇步。</p>
+      </article>
+      <article class="oc-resource-card" tabindex="0" onclick="openArticle('疲憊')">
+        <span class="tag">照護</span>
+        <h3>如何緩解治療後疲憊</h3>
+        <p>安排休息節奏與溫和活動的實用方式。</p>
+      </article>
+      <article class="oc-resource-card" tabindex="0" onclick="openArticle('家屬')">
+        <span class="tag">家屬</span>
+        <h3>家屬照護技巧</h3>
+        <p>傾聽、分工與情緒支持的溝通建議。</p>
+      </article>
+      <article class="oc-resource-card" tabindex="0" onclick="openArticle('治療')">
+        <span class="tag">衛教</span>
+        <h3>認識癌症治療選擇</h3>
+        <p>了解常見治療方式與就醫須知。</p>
+      </article>
+      <article class="oc-resource-card" tabindex="0" onclick="openArticle('心理')">
+        <span class="tag">心理</span>
+        <h3>治療期間的情緒照顧</h3>
+        <p>焦慮與低落時可以嘗試的自助方法。</p>
+      </article>
+      <article class="oc-resource-card" tabindex="0" onclick="openArticle('運動')">
+        <span class="tag">運動</span>
+        <h3>溫和伸展與活動</h3>
+        <p>在體力允許下維持活動量的安全提醒。</p>
+      </article>
+    </div>
+  </div>
+
+  <nav class="oc-bottom-nav bottom-nav oc-bottom-tabbar oc-nav--app" aria-label="主要導覽">
+    <button type="button" class="nav-item" onclick="goPage('home.html')">
+      <span class="nav-icon">🏠</span>
+      首頁
+    </button>
+    <button type="button" class="nav-item" onclick="goPage('symptom.html')">
+      <span class="nav-icon">📋</span>
+      紀錄
+    </button>
+    <button type="button" class="nav-item nav-ai" onclick="goPage('ai-chat.html')">
+      <span class="nav-icon-wrap"><span class="nav-icon">💬</span></span>
+      小暖
+    </button>
+    <button type="button" class="nav-item active">
+      <span class="nav-icon">📚</span>
+      資源
+    </button>
+    <button type="button" class="nav-item" onclick="goPage('login.html')">
+      <span class="nav-icon">👤</span>
+      更多
+    </button>
+  </nav>
+
+  <script>
+    window.goPage = function (url) {
+      window.location.href = url;
+    };
+
+    window.openArticle = function (topic) {
+      alert("「" + topic + "」文章內容準備中，敬請期待 🌻");
+    };
+  </script>
+</body>
+</html>
